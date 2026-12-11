@@ -8,7 +8,8 @@
     "sheet": "node sheet.mjs",
     "scene": "node scene.mjs",
     "build": "node render.mjs && node sheet.mjs && node scene.mjs && node map.mjs",
-    "map": "node map.mjs"
+    "map": "node map.mjs",
+    "guide": "node scene.mjs --guide"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",

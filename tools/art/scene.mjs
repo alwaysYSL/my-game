@@ -3,6 +3,7 @@
 // code; characters, portrait and card art are placeholders until a generated image is dropped
 // into art/gen/ (see art/gen/README.md).
 //   npm run scene   ->  art/out/target_scene_v4.png  (+ art/out/target_scene_v4_1024.png)
+//   npm run guide   ->  art/out/backdrop_guide.png  (layout reference for a generated backdrop)
 import sharp from 'sharp';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -140,6 +141,21 @@ async function main() {
   // The board, landing included, is clipped to the right of the belfry's stepped foot.
   const b0 = project(-PAD, 0), b1 = project(COLS, 0), b2 = project(COLS, ROWS), b3 = project(-PAD, ROWS);
   const boardClip = `M 250 150 L 248 150 L 248 180 L 226 180 L 226 210 L 204 210 L 204 240 L 176 240 L 176 ${f1(b3[1] + 4)} L ${f1(b2[0] + 4)} ${f1(b2[1] + 4)} L ${f1(b1[0] + 4)} ${f1(b1[1] - 4)} L 250 ${f1(b0[1] - 4)} Z`;
+
+  // --guide: scenery only, with the floor left blank. Attach it to the backdrop prompt as the
+  // layout reference so a generated backdrop lines up with the board (art/gen/PROMPTS.md).
+  if (process.argv.includes('--guide')) {
+    const g = `<svg xmlns="http://www.w3.org/2000/svg" width="${DW * OUTS}" height="${DH * OUTS}" viewBox="0 0 ${DW} ${DH}">
+      <defs>${COMMON_DEFS}</defs>
+      ${sky()}${leftTower()}${backParapet()}
+      <path d="${boardClip}" fill="#211d1e"/>
+      <rect x="0" y="${f1(b3[1])}" width="${DW}" height="${f1(DH - b3[1])}" fill="#080607"/>
+      ${cliff(170)}
+    </svg>`;
+    writeFileSync(join(OUT, 'backdrop_guide.png'), renderSvg(g));
+    console.log('backdrop_guide.png written');
+    return;
+  }
 
   // shroud: columns 5-9
   const s0 = project(4, 0), s1 = project(COLS, 0), s2 = project(COLS, ROWS), s3 = project(4, ROWS);
