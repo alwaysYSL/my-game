@@ -59,16 +59,16 @@ export function text(x, y, str, o = {}) {
 // Shared gradients and filters. Everything here is prefixed g- / f-.
 export const COMMON_DEFS = `
   <linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#5c4122"/><stop offset=".5" stop-color="#cfa65e"/><stop offset="1" stop-color="#5c4122"/>
+    <stop offset="0" stop-color="#6a4c24"/><stop offset=".5" stop-color="#e0b765"/><stop offset="1" stop-color="#6a4c24"/>
   </linearGradient>
   <linearGradient id="g-bronze-v" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#d9b46c"/><stop offset=".5" stop-color="#8a6334"/><stop offset="1" stop-color="#4a3018"/>
   </linearGradient>
   <linearGradient id="g-plate" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#34303b"/><stop offset=".5" stop-color="#1f1b26"/><stop offset="1" stop-color="#121018"/>
+    <stop offset="0" stop-color="#352e2f"/><stop offset=".5" stop-color="#1f1a1b"/><stop offset="1" stop-color="#0e0b0c"/>
   </linearGradient>
   <linearGradient id="g-plate-dark" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#1b1720"/><stop offset="1" stop-color="#0b090e"/>
+    <stop offset="0" stop-color="#1c1718"/><stop offset="1" stop-color="#0a0809"/>
   </linearGradient>
   <linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#f4efe4"/><stop offset=".55" stop-color="#b3adb6"/><stop offset="1" stop-color="#6c6774"/>
@@ -95,14 +95,14 @@ export function cutPath(x, y, w, h, c) {
 
 // Dark metal plate with bronze trim, as used by every HUD element.
 export function plate(x, y, w, h, o = {}) {
-  const { cut = 8, fill = 'url(#g-plate)', trim = 'url(#g-bronze)', tw = 1.6, shadow = true, rivets = true, opacity = 1 } = o;
+  const { cut = 8, fill = 'url(#g-plate)', trim = 'url(#g-bronze)', tw = 1.1, shadow = true, rivets = false, opacity = 1 } = o;
   const d = cutPath(x, y, w, h, cut);
   const inner = cutPath(x + 4, y + 4, w - 8, h - 8, Math.max(cut - 3, 1));
-  const r = (cx, cy) => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="1.6" fill="url(#g-bronze)"/>`;
+  const r = (cx, cy) => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="1.1" fill="url(#g-bronze)"/>`;
   return `<g opacity="${opacity}">
     ${shadow ? `<path d="${cutPath(x + 2, y + 6, w, h, cut)}" fill="#000" opacity=".6" filter="url(#f-blur4)"/>` : ''}
     <path d="${d}" fill="${fill}"/>
-    <path d="${d}" fill="none" stroke="#050408" stroke-width="2.6"/>
+    <path d="${d}" fill="none" stroke="#050408" stroke-width="1.8"/>
     <path d="${d}" fill="none" stroke="${trim}" stroke-width="${tw}"/>
     <path d="${inner}" fill="none" stroke="#050408" stroke-width=".9" opacity=".8"/>
     <path d="M ${f1(x + cut + 2)} ${f1(y + 1.6)} H ${f1(x + w - cut - 2)}" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
