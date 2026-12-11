@@ -1,0 +1,14 @@
+{
+  "name": "my-game-art-tools",
+  "private": true,
+  "type": "module",
+  "description": "Renders SVG art sources in art/src to PNG in art/out, and composes the preview scene",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "node preview.mjs",
+    "build": "node render.mjs && node preview.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

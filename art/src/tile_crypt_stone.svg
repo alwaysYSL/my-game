@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="184" viewBox="0 0 132 92">
+  <!-- Crypt floor slab. The dark border is the mortar joint, so neighbouring tiles tile without seams. -->
+  <defs>
+    <linearGradient id="ts-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b434e"/>
+      <stop offset="1" stop-color="#2a252d"/>
+    </linearGradient>
+    <filter id="ts-mottle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .055" numOctaves="3" seed="21" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .03  0 0 0 0 .02  0 0 0 0 .04  0 0 0 1.7 -.6"/>
+    </filter>
+    <filter id="ts-light" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06 .05" numOctaves="3" seed="8" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .8  0 0 0 0 .72  0 0 0 0 .7  0 0 0 1.6 -.75"/>
+    </filter>
+    <filter id="ts-grit" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="13" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .85  0 0 0 1.4 -.6"/>
+    </filter>
+    <filter id="ts-speck-light" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .88  0 0 0 0 .82  0 0 0 0 .84  1 0 0 0 0"/>
+      <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 .4 .8"/></feComponentTransfer>
+    </filter>
+    <filter id="ts-speck-dark" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="29" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .02  0 0 0 0 .01  0 0 0 0 .03  0 1 0 0 0"/>
+      <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 .5 .9"/></feComponentTransfer>
+    </filter>
+    <filter id="ts-blur3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="ts-clip"><rect x="2.5" y="2.5" width="127" height="87" rx="4"/></clipPath>
+  </defs>
+
+  <rect width="132" height="92" fill="#0a080d"/>
+  <g clip-path="url(#ts-clip)">
+    <rect width="132" height="92" fill="url(#ts-base)"/>
+    <rect width="132" height="92" filter="url(#ts-mottle)" opacity=".4"/>
+    <rect width="132" height="92" filter="url(#ts-light)" opacity=".2"/>
+    <rect width="132" height="92" filter="url(#ts-grit)" opacity=".18"/>
+    <rect width="132" height="92" filter="url(#ts-speck-light)" opacity=".6"/>
+    <rect width="132" height="92" filter="url(#ts-speck-dark)" opacity=".8"/>
+
+    <!-- stains: ash and dried blood -->
+    <ellipse cx="92" cy="26" rx="24" ry="9" transform="rotate(-12 92 26)" fill="#0c0a10" opacity=".4" filter="url(#ts-blur3)"/>
+    <ellipse cx="30" cy="70" rx="20" ry="8" transform="rotate(8 30 70)" fill="#0c0a10" opacity=".3" filter="url(#ts-blur3)"/>
+    <ellipse cx="104" cy="74" rx="14" ry="6" transform="rotate(-6 104 74)" fill="#4a1016" opacity=".28" filter="url(#ts-blur3)"/>
+
+    <!-- carved inset: dark groove with a thin lit lip -->
+    <rect x="9" y="9" width="114" height="74" rx="2.5" fill="none" stroke="#120f16" stroke-width="1.1" opacity=".55"/>
+    <rect x="10" y="10" width="114" height="74" rx="2.5" fill="none" stroke="#7a6f86" stroke-width=".5" opacity=".3"/>
+
+    <!-- cracks: dark line with a thin lit lip on the lower right -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 31 2 L 35 12 L 32 19 L 40 28 L 38 35 L 47 44 L 46 53" stroke="#06040a" stroke-width="1.4"/>
+      <path d="M 32 2 L 36 12 L 33 19.5 L 41 28.5 L 39 35.5 L 48 44.5 L 47 53.5" stroke="#8a7e96" stroke-width=".6" opacity=".5"/>
+      <path d="M 40 28 L 49 27 L 52 33" stroke="#06040a" stroke-width="1.1"/>
+      <path d="M 131 58 L 120 55 L 115 62 L 105 60 L 101 68 L 92 70" stroke="#06040a" stroke-width="1.4"/>
+      <path d="M 131 59 L 120.5 56 L 115.5 63 L 105.5 61 L 101.5 69 L 92.5 71" stroke="#8a7e96" stroke-width=".6" opacity=".5"/>
+      <path d="M 115 62 L 118 71" stroke="#06040a" stroke-width="1.1"/>
+    </g>
+
+    <!-- chipped corner -->
+    <path d="M 0 74 L 10 81 L 8 92 L 0 92 Z" fill="#0a080d"/>
+    <path d="M 0 74 L 10 81 L 8 92" fill="none" stroke="#8a7f96" stroke-width=".9" opacity=".55"/>
+
+    <!-- bevel: lit top-left, shaded bottom-right -->
+    <path d="M 3 88 L 3 3 L 129 3" fill="none" stroke="#9a8fa6" stroke-width="1.6" opacity=".55"/>
+    <path d="M 129 3 L 129 89 L 3 89" fill="none" stroke="#0a080d" stroke-width="3" opacity=".85"/>
+  </g>
+</svg>
