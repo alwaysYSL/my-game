@@ -74,7 +74,7 @@ export const COMMON_DEFS = `
     <stop offset="0" stop-color="#f4efe4"/><stop offset=".55" stop-color="#b3adb6"/><stop offset="1" stop-color="#6c6774"/>
   </linearGradient>
   <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0" stop-color="#e0561a"/><stop offset="1" stop-color="#ffc060"/>
+    <stop offset="0" stop-color="#d8301a"/><stop offset="1" stop-color="#ff9030"/>
   </linearGradient>
   <linearGradient id="g-red" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#6e1218"/><stop offset="1" stop-color="#c8402e"/>
@@ -83,11 +83,34 @@ export const COMMON_DEFS = `
   <filter id="f-blur4" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
   <filter id="f-blur8" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
   <filter id="f-blur16" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+  <!-- hand-inked wobble: displaces edges by a low-frequency noise field -->
+  <filter id="f-rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="f-rough-s" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- stone mottling: dark and light patches, drawn over a shape with clip or mask -->
+  <filter id="f-stone-d" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .05" numOctaves="4" seed="17" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .02  0 0 0 0 .015  0 0 0 0 .02  0 0 0 2.6 -1.05"/>
+  </filter>
+  <filter id="f-stone-l" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".05 .08" numOctaves="4" seed="41" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .56  0 0 0 0 .54  0 0 0 2.4 -1.25"/>
+  </filter>
   <filter id="f-grain" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="n"/>
     <feColorMatrix in="n" type="matrix" values="0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .75  0 0 0 1.3 -.56"/>
   </filter>
 `;
+
+/** Closed or open polyline through `pts` with each point jittered by up to `amp` (seeded). */
+export function jag(pts, r, amp = 1.5, close = true) {
+  return pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x + (r() - 0.5) * 2 * amp)} ${f1(y + (r() - 0.5) * 2 * amp)}`).join(' ') + (close ? ' Z' : '');
+}
 
 export function cutPath(x, y, w, h, c) {
   return `M ${f1(x + c)} ${f1(y)} H ${f1(x + w - c)} L ${f1(x + w)} ${f1(y + c)} V ${f1(y + h - c)} L ${f1(x + w - c)} ${f1(y + h)} H ${f1(x + c)} L ${f1(x)} ${f1(y + h - c)} V ${f1(y + c)} Z`;
@@ -115,8 +138,8 @@ const ico = (x, y, s, body) => `<g transform="translate(${f1(x)} ${f1(y)}) scale
 
 export const icons = {
   flame: (x, y, s) => ico(x, y, s, `
-    <path d="M12 23 C5.5 21, 3.5 14, 8 7.5 C9 10.5, 10.8 11.5, 11.4 8.4 C15.6 11.6, 18.6 16.2, 16.6 20.4 C15.6 22.2, 13.8 23, 12 23 Z" fill="url(#g-flame)"/>
-    <path d="M12 21.2 C9.2 19.6, 9.2 16.4, 12 12.6 C14.8 16, 15.4 18.4, 14.2 20.2 C13.6 20.9, 12.8 21.2, 12 21.2 Z" fill="#fff0c4"/>`),
+    <path d="M12 .8 C13 6, 18.4 8.2, 19.4 14 C20.2 19.2, 16.6 23.4, 12 23.4 C7.4 23.4, 3.8 19.6, 4.8 14.6 C5.3 12, 7 10.4, 7.4 8.2 C9 9.8, 9.6 11.4, 9.6 13 C11.2 10, 12.6 5.8, 12 .8 Z" fill="url(#g-flame)" stroke="#3a0a06" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M12 22.2 C9 22.2, 7.4 19.6, 8.4 17 C9.2 15, 11 14, 11.5 11.6 C13.6 13.6, 16 16, 15.6 19 C15.3 21, 13.8 22.2, 12 22.2 Z" fill="#ffd468"/>`),
   bell: (x, y, s, c = '#cdbf9d') => ico(x, y, s, `
     <path d="M12 2.5 C12.9 2.5, 13.6 3.2, 13.6 4.1 C17.4 5, 19 8, 19 12 C19 15.2, 20.2 16.6, 21.6 18.4 H2.4 C3.8 16.6, 5 15.2, 5 12 C5 8, 6.6 5, 10.4 4.1 C10.4 3.2, 11.1 2.5, 12 2.5 Z" fill="${c}"/>
     <path d="M9.6 19.6 H14.4 C14.4 21, 13.3 22.2, 12 22.2 C10.7 22.2, 9.6 21, 9.6 19.6 Z" fill="${c}"/>`),
