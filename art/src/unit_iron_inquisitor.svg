@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 256 384">
+  <!-- Iron Inquisitor: plate armour, great helm with a glowing slit, halberd. Style B placeholder, facing right. -->
+  <defs>
+    <linearGradient id="ii-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a606e"/><stop offset=".5" stop-color="#2c303a"/><stop offset="1" stop-color="#14161c"/></linearGradient>
+    <linearGradient id="ii-cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1c24"/><stop offset="1" stop-color="#0b080c"/></linearGradient>
+    <linearGradient id="ii-rim" gradientUnits="userSpaceOnUse" x1="226" y1="40" x2="120" y2="362"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".3" stop-color="#f48e3c"/><stop offset=".65" stop-color="#8a2a1a"/><stop offset="1" stop-color="#2b0e10"/></linearGradient>
+    <linearGradient id="ii-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3a" stop-opacity=".16"/></linearGradient>
+    <radialGradient id="ii-slit" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc060" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient>
+    <filter id="ii-b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="ii-b3" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="ii-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="14" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .75  0 0 0 1.3 -.55"/></filter>
+    <path id="ii-helm" d="M 108 44 C 108 28, 148 28, 148 44 L 150 88 C 150 108, 106 108, 106 88 Z"/>
+    <path id="ii-plume" d="M 118 34 C 108 14, 142 6, 170 20 C 154 22, 142 30, 136 38 Z"/>
+    <path id="ii-torso" d="M 96 112 C 100 102, 158 102, 162 112 L 168 162 C 160 172, 100 172, 90 162 Z"/>
+    <ellipse id="ii-pl" cx="94" cy="124" rx="21" ry="17"/>
+    <ellipse id="ii-pr" cx="164" cy="124" rx="21" ry="17"/>
+    <path id="ii-tab" d="M 104 166 L 154 166 L 160 278 L 144 288 L 132 272 L 118 290 L 102 276 Z"/>
+    <path id="ii-legs" d="M 106 276 L 110 346 L 96 350 L 94 358 L 126 358 L 128 280 Z M 130 280 L 136 346 L 134 358 L 170 358 L 168 348 L 152 344 L 150 278 Z"/>
+    <g id="ii-sil"><use href="#ii-helm"/><use href="#ii-plume"/><use href="#ii-torso"/><use href="#ii-pl"/><use href="#ii-pr"/><use href="#ii-tab"/><use href="#ii-legs"/></g>
+    <clipPath id="ii-clip"><use href="#ii-helm"/><use href="#ii-plume"/><use href="#ii-torso"/><use href="#ii-pl"/><use href="#ii-pr"/><use href="#ii-tab"/><use href="#ii-legs"/></clipPath>
+  </defs>
+
+  <ellipse cx="130" cy="358" rx="74" ry="7" fill="#000" opacity=".6" filter="url(#ii-b3)"/>
+  <use href="#ii-sil" fill="url(#ii-rim)"/>
+  <g clip-path="url(#ii-clip)">
+    <g transform="translate(-3.2 2)">
+      <use href="#ii-tab" fill="url(#ii-cloth)"/>
+      <use href="#ii-legs" fill="url(#ii-steel)"/>
+      <use href="#ii-torso" fill="url(#ii-steel)"/>
+      <use href="#ii-pl" fill="url(#ii-steel)"/>
+      <use href="#ii-pr" fill="url(#ii-steel)"/>
+      <use href="#ii-helm" fill="url(#ii-steel)"/>
+      <use href="#ii-plume" fill="#7d1a1f"/>
+    </g>
+    <rect width="256" height="384" fill="url(#ii-side)"/>
+    <!-- plate seams -->
+    <g fill="none" stroke="#06070a" stroke-width="1.6" opacity=".7" stroke-linecap="round">
+      <path d="M 100 112 C 120 120, 142 120, 160 112"/>
+      <path d="M 96 140 C 120 150, 140 150, 162 140"/>
+      <path d="M 112 170 L 112 108 M 146 170 L 146 108"/>
+      <path d="M 110 316 H 126 M 136 316 H 152"/>
+    </g>
+    <!-- tabard cross -->
+    <path d="M 128 176 V 262 M 108 204 H 148" stroke="#8a1a1f" stroke-width="8" fill="none"/>
+    <path d="M 128 176 V 262 M 108 204 H 148" stroke="#d05a40" stroke-width="1" fill="none" opacity=".5" transform="translate(2 0)"/>
+    <!-- helm slit -->
+    <rect x="112" y="64" width="34" height="7" rx="2" fill="#050408"/>
+    <circle cx="136" cy="67.5" r="10" fill="url(#ii-slit)"/>
+    <rect x="124" y="65.5" width="20" height="3" rx="1.5" fill="#ffb347"/>
+    <path d="M 128 40 V 104" stroke="#06070a" stroke-width="1.6" opacity=".6"/>
+    <path d="M 110 46 C 118 40, 138 40, 146 46" fill="none" stroke="#e8e0d0" stroke-width="1" opacity=".3"/>
+    <rect width="256" height="384" filter="url(#ii-grain)" opacity=".14"/>
+  </g>
+
+  <!-- arm and halberd -->
+  <path d="M 164 132 C 176 140, 180 160, 176 184" fill="none" stroke="#14161c" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 164 132 C 177 140, 181 160, 177 184" fill="none" stroke="#ffb060" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>
+  <path d="M 86 312 L 212 66" stroke="#0f0b0c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 87.6 311 L 213.6 65" stroke="#ff9a4a" stroke-width="1.2" opacity=".8" stroke-linecap="round"/>
+  <path d="M 200 82 L 206 54 L 226 42 L 224 70 L 212 86 Z" fill="#3a3f4a"/>
+  <path d="M 206 54 L 226 42" stroke="#ffd0a0" stroke-width="1.4"/>
+  <path d="M 208 56 L 214 26 L 220 52 Z" fill="#3a3f4a"/>
+  <path d="M 214 26 L 220 52" stroke="#ffd0a0" stroke-width="1.2"/>
+  <ellipse cx="176" cy="188" rx="7" ry="6" fill="#1b1d24"/>
+</svg>

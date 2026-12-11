@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 256 384">
+  <!-- Hollow Bellringer: tattered robe, bone mask, swinging hand bell. Style B placeholder, facing right. -->
+  <defs>
+    <linearGradient id="hb-robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40362f"/><stop offset=".4" stop-color="#241d1c"/><stop offset="1" stop-color="#0b0809"/></linearGradient>
+    <linearGradient id="hb-bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6dbb8"/><stop offset="1" stop-color="#8f8466"/></linearGradient>
+    <linearGradient id="hb-bronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3018"/><stop offset=".6" stop-color="#d8a758"/><stop offset="1" stop-color="#6a4622"/></linearGradient>
+    <linearGradient id="hb-rim" gradientUnits="userSpaceOnUse" x1="226" y1="40" x2="120" y2="362"><stop offset="0" stop-color="#ffd896"/><stop offset=".3" stop-color="#f48e3c"/><stop offset=".65" stop-color="#8a2a1a"/><stop offset="1" stop-color="#2b0e10"/></linearGradient>
+    <linearGradient id="hb-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3a" stop-opacity=".15"/></linearGradient>
+    <radialGradient id="hb-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc060" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient>
+    <filter id="hb-b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="hb-b3" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="hb-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .75  0 0 0 1.3 -.55"/></filter>
+    <path id="hb-robep" d="M 96 120 C 84 150, 80 220, 78 300 L 70 340 L 82 332 L 90 350 L 102 336 L 112 352 L 124 338 L 136 352 L 148 338 L 160 350 L 170 334 L 182 342 C 176 290, 172 220, 160 156 C 156 134, 150 122, 140 118 Z"/>
+    <path id="hb-hoodp" d="M 104 40 C 122 30, 150 44, 152 68 C 153 86, 148 102, 140 112 L 96 114 C 88 96, 90 58, 104 40 Z"/>
+    <path id="hb-sleevep" d="M 140 122 C 158 112, 176 104, 190 100 L 194 114 C 180 122, 164 134, 148 146 Z"/>
+    <g id="hb-sil"><use href="#hb-robep"/><use href="#hb-hoodp"/><use href="#hb-sleevep"/></g>
+    <clipPath id="hb-clip"><use href="#hb-robep"/><use href="#hb-hoodp"/><use href="#hb-sleevep"/></clipPath>
+  </defs>
+
+  <ellipse cx="124" cy="355" rx="76" ry="7" fill="#000" opacity=".6" filter="url(#hb-b3)"/>
+  <use href="#hb-sil" fill="url(#hb-rim)"/>
+  <g clip-path="url(#hb-clip)">
+    <g transform="translate(-3.2 2)">
+      <use href="#hb-robep" fill="url(#hb-robe)"/>
+      <use href="#hb-hoodp" fill="url(#hb-robe)"/>
+      <use href="#hb-sleevep" fill="#33292a"/>
+    </g>
+    <rect width="256" height="384" fill="url(#hb-side)"/>
+    <circle cx="196" cy="110" r="90" fill="url(#hb-glow)"/>
+    <path d="M 92 116 C 112 126, 134 126, 148 116" fill="none" stroke="#050408" stroke-width="7" opacity=".7" filter="url(#hb-b1)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M 96 150 C 90 210, 86 270, 80 340" stroke="#050408" stroke-width="3" opacity=".5"/>
+      <path d="M 124 150 C 122 220, 120 280, 118 346" stroke="#050408" stroke-width="3" opacity=".45"/>
+      <path d="M 156 190 C 162 250, 168 300, 172 340" stroke="#9a6040" stroke-width="1.2" opacity=".4"/>
+    </g>
+    <!-- rope belt with small bells -->
+    <path d="M 82 214 C 108 226, 138 226, 164 212" fill="none" stroke="#06050a" stroke-width="6"/>
+    <path d="M 82 213 C 108 225, 138 225, 164 211" fill="none" stroke="#6a523a" stroke-width="1.4" stroke-dasharray="3 2.2" opacity=".7"/>
+    <g fill="url(#hb-bronze)">
+      <path d="M 108 232 C 108 226, 110 223, 112.4 223 C 114.8 223, 116.8 226, 116.8 232 Z"/>
+      <path d="M 126 233 C 126 227, 128 224, 130.4 224 C 132.8 224, 134.8 227, 134.8 233 Z"/>
+      <path d="M 144 231 C 144 225, 146 222, 148.4 222 C 150.8 222, 152.8 225, 152.8 231 Z"/>
+    </g>
+    <rect width="256" height="384" filter="url(#hb-grain)" opacity=".16"/>
+  </g>
+
+  <!-- bone mask in the hood -->
+  <ellipse cx="136" cy="78" rx="18" ry="23" fill="#050408"/>
+  <ellipse cx="139" cy="78" rx="13" ry="19" fill="url(#hb-bone)"/>
+  <ellipse cx="135" cy="72" rx="3.8" ry="5" fill="#0b090c"/>
+  <ellipse cx="147" cy="72" rx="3.4" ry="4.6" fill="#0b090c"/>
+  <circle cx="135.4" cy="72.4" r="1.2" fill="#ff9a40"/><circle cx="147.2" cy="72.4" r="1.1" fill="#ff9a40"/>
+  <path d="M 142 80 L 139.6 88 H 144.4 Z" fill="#0b090c"/>
+  <path d="M 133 95 H 149" stroke="#0b090c" stroke-width="1.6"/>
+  <path d="M 136 93 V 98 M 140 93 V 98.4 M 144 93 V 98 M 148 93 V 97" stroke="#0b090c" stroke-width="1"/>
+  <path d="M 150 62 C 154 72, 154 86, 148 96" fill="none" stroke="#fff0c0" stroke-width="1.2" opacity=".7" stroke-linecap="round"/>
+  <path d="M 106 44 C 124 34, 146 46, 150 64" fill="none" stroke="#ffb868" stroke-width="1.2" opacity=".6"/>
+
+  <!-- hand and bell -->
+  <ellipse cx="196.6" cy="100.6" rx="6.4" ry="5.6" fill="#f08a3a"/>
+  <ellipse cx="195.4" cy="101.4" rx="6" ry="5.2" fill="#1a1520"/>
+  <rect x="193.5" y="94" width="5" height="14" rx="1.6" fill="#2a1a0e"/>
+  <circle cx="196" cy="130" r="40" fill="url(#hb-glow)"/>
+  <path d="M 186 108 L 206 108 C 212 110, 215 122, 217 134 C 218 142, 222 146, 224 150 L 170 150 C 172 146, 176 142, 177 134 C 179 122, 182 110, 186 108 Z" fill="url(#hb-bronze)"/>
+  <path d="M 206 108 C 212 110, 215 122, 217 134 C 218 142, 222 146, 224 150" fill="none" stroke="#ffc878" stroke-width="1.6" opacity=".9"/>
+  <ellipse cx="197" cy="150.4" rx="26" ry="3" fill="#2a1a0e"/>
+  <circle cx="197" cy="154.5" r="3.6" fill="#d8a758"/>
+  <g fill="none" stroke="#ffc060" stroke-linecap="round">
+    <path d="M 232 126 C 240 132, 240 144, 232 150" stroke-width="2" opacity=".7"/>
+    <path d="M 240 118 C 252 128, 252 148, 240 158" stroke-width="1.6" opacity=".4"/>
+    <path d="M 160 126 C 152 132, 152 144, 160 150" stroke-width="2" opacity=".5"/>
+  </g>
+</svg>

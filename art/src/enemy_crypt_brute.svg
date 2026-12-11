@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 256 384">
+  <!-- Crypt Brute: armoured heavy with a spiked mace. Style B placeholder, faces LEFT. -->
+  <defs>
+    <linearGradient id="cb-iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4650"/><stop offset=".5" stop-color="#25222a"/><stop offset="1" stop-color="#0e0c11"/></linearGradient>
+    <linearGradient id="cb-rim" gradientUnits="userSpaceOnUse" x1="230" y1="40" x2="110" y2="362"><stop offset="0" stop-color="#ff9a7a"/><stop offset=".3" stop-color="#e0482e"/><stop offset=".65" stop-color="#7a1c18"/><stop offset="1" stop-color="#240a0c"/></linearGradient>
+    <radialGradient id="cb-eye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a3a" stop-opacity=".95"/><stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/></radialGradient>
+    <filter id="cb-b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="cb-b3" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="cb-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="41" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .75  0 0 0 1.3 -.55"/></filter>
+    <path id="cb-legs" d="M 108 262 L 112 340 L 96 346 L 94 358 L 138 358 L 138 270 Z M 146 266 L 152 342 L 150 358 L 196 358 L 194 346 L 176 338 L 178 262 Z"/>
+    <path id="cb-skirt" d="M 100 220 L 190 220 L 204 280 L 92 280 Z"/>
+    <path id="cb-torso" d="M 98 128 C 100 112, 188 108, 192 128 L 202 226 L 90 226 Z"/>
+    <ellipse id="cb-pl" cx="84" cy="144" rx="36" ry="28"/>
+    <ellipse id="cb-pr" cx="202" cy="142" rx="30" ry="26"/>
+    <path id="cb-helm" d="M 112 80 C 112 54, 170 52, 172 80 L 170 114 C 166 130, 118 130, 114 114 Z"/>
+    <path id="cb-horn-l" d="M 114 74 C 96 68, 80 52, 74 30 C 92 42, 108 52, 122 58 Z"/>
+    <path id="cb-horn-r" d="M 170 74 C 188 68, 204 52, 210 30 C 192 42, 176 52, 162 58 Z"/>
+    <path id="cb-spikes" d="M 56 130 L 52 108 L 68 122 Z M 70 118 L 72 94 L 84 114 Z M 88 114 L 94 90 L 100 116 Z M 196 122 L 200 98 L 210 120 Z M 212 124 L 224 104 L 226 128 Z"/>
+    <g id="cb-sil"><use href="#cb-legs"/><use href="#cb-skirt"/><use href="#cb-torso"/><use href="#cb-pl"/><use href="#cb-pr"/><use href="#cb-helm"/><use href="#cb-horn-l"/><use href="#cb-horn-r"/><use href="#cb-spikes"/></g>
+    <clipPath id="cb-clip"><use href="#cb-legs"/><use href="#cb-skirt"/><use href="#cb-torso"/><use href="#cb-pl"/><use href="#cb-pr"/><use href="#cb-helm"/><use href="#cb-horn-l"/><use href="#cb-horn-r"/><use href="#cb-spikes"/></clipPath>
+  </defs>
+
+  <ellipse cx="146" cy="358" rx="92" ry="7" fill="#000" opacity=".6" filter="url(#cb-b3)"/>
+  <use href="#cb-sil" fill="url(#cb-rim)"/>
+  <g clip-path="url(#cb-clip)">
+    <use href="#cb-sil" transform="translate(-3.4 2.4)" fill="url(#cb-iron)"/>
+    <g fill="none" stroke="#050408" stroke-linecap="round" opacity=".7">
+      <path d="M 100 134 C 130 146, 160 146, 190 134" stroke-width="2.4"/>
+      <path d="M 94 190 H 198" stroke-width="2.4"/>
+      <path d="M 96 226 H 194" stroke-width="3"/>
+      <path d="M 120 226 L 112 280 M 146 226 L 146 280 M 172 226 L 180 280" stroke-width="2"/>
+      <path d="M 56 144 C 70 156, 98 156, 112 142" stroke-width="2"/>
+      <path d="M 176 140 C 190 152, 214 152, 228 140" stroke-width="2"/>
+    </g>
+    <path d="M 118 90 H 168" stroke="#050408" stroke-width="9"/>
+    <path d="M 118 88 C 130 82, 156 82, 168 88" fill="none" stroke="#ff9a7a" stroke-width="1" opacity=".5"/>
+    <rect width="256" height="384" filter="url(#cb-grain)" opacity=".16"/>
+  </g>
+  <!-- eyes -->
+  <circle cx="128" cy="92" r="11" fill="url(#cb-eye)"/><circle cx="154" cy="92" r="11" fill="url(#cb-eye)"/>
+  <rect x="122" y="90" width="12" height="4" rx="2" fill="#ff3b2a"/><rect x="148" y="90" width="12" height="4" rx="2" fill="#ff3b2a"/>
+  <!-- belt chains -->
+  <g fill="none" stroke="#2d2a32" stroke-width="2.4" stroke-dasharray="4 2.4">
+    <path d="M 104 228 C 100 252, 112 262, 116 282"/><path d="M 184 228 C 190 250, 178 262, 176 282"/>
+  </g>
+  <!-- mace -->
+  <path d="M 44 356 L 56 142" stroke="#120d10" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 46.6 356 L 58.6 142" stroke="#e0603a" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>
+  <path d="M 84 160 C 70 176, 62 192, 56 212" fill="none" stroke="#1a171d" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="58" cy="116" r="24" fill="url(#cb-iron)"/>
+  <circle cx="58" cy="116" r="24" fill="none" stroke="#e0603a" stroke-width="1.4" opacity=".7" stroke-dasharray="40 100" transform="rotate(-70 58 116)"/>
+  <g fill="#2c2930">
+    <path d="M 58 88 L 52 70 L 64 70 Z"/><path d="M 58 144 L 52 162 L 64 162 Z"/>
+    <path d="M 30 116 L 12 110 L 12 122 Z"/><path d="M 86 116 L 104 110 L 104 122 Z"/>
+    <path d="M 38 96 L 26 84 L 42 86 Z"/><path d="M 78 96 L 90 84 L 74 86 Z"/>
+    <path d="M 38 136 L 26 148 L 42 146 Z"/><path d="M 78 136 L 90 148 L 74 146 Z"/>
+  </g>
+</svg>
