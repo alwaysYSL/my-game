@@ -9,10 +9,15 @@
     "scene": "node scene.mjs",
     "build": "node render.mjs && node sheet.mjs && node scene.mjs && node map.mjs",
     "map": "node map.mjs",
-    "guide": "node scene.mjs --guide"
+    "guide": "node scene.mjs --guide",
+    "export": "node export.mjs",
+    "capture": "node capture.mjs"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

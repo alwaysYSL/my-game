@@ -67,7 +67,7 @@ async function cutout(path) {
 }
 
 /** Cut-out image trimmed to the box of its visible pixels. */
-async function trimmed(path) {
+export async function trimmed(path) {
   const { data, w, h } = await cutout(path);
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) {

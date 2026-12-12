@@ -1,0 +1,9 @@
+{
+  "name": "vigil-anim-lab",
+  "private": true,
+  "type": "module",
+  "description": "Code-only animation test for single-image characters (Phaser 4, loaded from a CDN)",
+  "scripts": {
+    "start": "node serve.mjs"
+  }
+}
