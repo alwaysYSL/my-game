@@ -181,6 +181,8 @@ export function backdrop(href) {
 const STEPS = [[0, 250], [150, 248], [180, 226], [210, 204], [240, 176]];
 const TOWER_BOTTOM = 446;
 export const BELLS = [176, 234, 292].map((y) => ({ x: 98, y }));
+// Arch openings of the belfry as painted in art/gen/bg_backdrop.
+export const BELLS_PAINTED = [{ x: 85, y: 178 }, { x: 88, y: 233 }, { x: 107, y: 291 }];
 
 function banner(x, y, w, h, seed) {
   const r = rng(seed);
@@ -300,8 +302,9 @@ export function leftTower() {
 }
 
 /** The three Last Bells in their arches. `href` is the bell image (46x60 design units). */
-export function bells(href) {
-  return BELLS.map(({ x, y }) => `<image href="${href}" x="${x - 22}" y="${y - 27}" width="44" height="57.2"/>`).join('');
+export function bells(href, { at = BELLS, w = 44, aspect = 44 / 57.2 } = {}) {
+  const h = w / aspect;
+  return at.map(({ x, y }) => `<image href="${href}" x="${f1(x - w / 2)}" y="${f1(y - h * 0.47)}" width="${w}" height="${f1(h)}"/>`).join('');
 }
 
 /** Stone parapet along the back of the board, with a small candle shrine and a torch post. */

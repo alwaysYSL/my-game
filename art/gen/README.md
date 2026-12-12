@@ -47,3 +47,11 @@ Slot yang kosong tetap memakai placeholder. Tidak ada kode yang perlu diubah.
 ## Prompt
 
 Prompt lengkap per aset, urutan pengerjaan, dan pengaturan Flow ada di [`PROMPTS.md`](PROMPTS.md).
+
+## Catatan `bg_backdrop`
+
+Kalau `bg_backdrop` terisi, lantai, parapet, tebing dan brazier diambil dari gambar itu; kode
+hanya menggambar overlay status, lonceng, unit, asap dan UI di atasnya. Grid 9x5 lalu memakai
+`QUAD_PAINTED` di `tools/art/scene/arena.mjs` (diukur dari garis ubin gambar yang sekarang) dan
+lonceng memakai `BELLS_PAINTED` di `scene/background.mjs`. Kalau backdrop diganti dengan gambar
+yang tata letaknya berbeda, dua konstanta itu harus diukur ulang.

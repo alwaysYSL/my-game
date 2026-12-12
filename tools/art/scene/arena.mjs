@@ -3,12 +3,17 @@
 // stand sprites on it.
 import sharp from 'sharp';
 import { rng, renderSvg, uri, f1 } from './util.mjs';
+import { genPath } from './assets.mjs';
 
 export const COLS = 9;
 export const ROWS = 5;
 // Design-space corners of the 9x5 grid: top-left, top-right, bottom-right, bottom-left,
 // measured off the reference. Columns 5-9 sit in the shroud.
-export const QUAD = [[251, 162], [755, 162], [798, 374], [208, 374]];
+export const QUAD_REF = [[251, 162], [755, 162], [798, 374], [208, 374]];
+// The same grid as painted into art/gen/bg_backdrop: nine columns counted from the painted
+// floor's left border, measured off its grout lines (vanishing line x = 517).
+export const QUAD_PAINTED = [[246, 164], [734, 164], [769, 375], [203, 375]];
+export const QUAD = genPath('bg_backdrop') ? QUAD_PAINTED : QUAD_REF;
 // Flagstones left of the grid (the landing where the commander stands). Same plane, same
 // homography, so board coordinates u = -PAD..0 address them.
 export const PAD = 3;
@@ -246,7 +251,8 @@ const OVERLAY_DEFS = `
 `;
 
 // ---------- build ----------
-export async function buildBoard() {
+/** `overlaysOnly`: no slabs and no lighting, for a painted backdrop that already has the floor. */
+export async function buildBoard({ overlaysOnly = false } = {}) {
   const NV = 8;
   const variants = Array.from({ length: NV }, (_, i) => tileSvg(101 + i * 13));
   const r = rng(31);
@@ -282,12 +288,12 @@ export async function buildBoard() {
         <stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <rect width="${SW}" height="${SH}" fill="#0a0809"/>
+    ${overlaysOnly ? overlays : `<rect width="${SW}" height="${SH}" fill="#0a0809"/>
     ${tiles}
     ${overlays}
     <rect width="${SW}" height="${SH}" fill="url(#bd-warm)"/>
     <rect width="${SW}" height="${SH}" fill="url(#bd-dark)"/>
-    <rect width="${SW}" height="${SH}" fill="url(#bd-far)"/>
+    <rect width="${SW}" height="${SH}" fill="url(#bd-far)"/>`}
   </svg>`;
   return { png: renderSvg(svg), w: SW, h: SH };
 }

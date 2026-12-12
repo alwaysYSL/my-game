@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OUT, SRC, COMMON_DEFS, f1, rng, renderSvg, prepare, prepareBuffer, uri, pngUri } from './scene/util.mjs';
 import { buildBoard, warpBoard, project, rowHeight, tileQuad, COLS, ROWS, PAD } from './scene/arena.mjs';
-import { sky, backdrop, leftTower, bells, brazier, backParapet, cliff, ruins, DW, DH } from './scene/background.mjs';
+import { sky, backdrop, leftTower, bells, BELLS_PAINTED, brazier, backParapet, cliff, ruins, DW, DH } from './scene/background.mjs';
 import { genSprite, genCover, genCutout } from './scene/assets.mjs';
 import * as ui from './scene/ui.mjs';
 import { finish } from './post.mjs';
@@ -91,14 +91,17 @@ async function main() {
   const backdropHref = await genCover('bg_backdrop', DW, DH, OUTS);
   const portraitArt = await genCutout('portrait_commander');
 
-  const top = await buildBoard();
+  // A painted backdrop brings its own floor, parapet, cliff and brazier: only the status
+  // overlays are drawn on it.
+  const painted = !!backdropHref;
+  const top = await buildBoard({ overlaysOnly: painted });
   const warped = await warpBoard(top, OUTS);
 
-  const commander = place('unit_commander', -1, 2, { rows: 1.75 });
-  place('unit_cinder_acolyte', 0, 0, { rows: 1.6, hp: 0.9 });
-  const arb = place('unit_plague_arbalester', 2, 1, { rows: 1.5 });
-  place('unit_iron_inquisitor', 2, 2, { rows: 1.55, hp: 0.8 });
-  place('unit_hollow_bellringer', 1, 4, { rows: 1.9 });
+  const commander = place('unit_commander', -1, 2, { rows: 2.0 });
+  place('unit_cinder_acolyte', 0, 0, { rows: 1.85, hp: 0.9 });
+  const arb = place('unit_plague_arbalester', 2, 1, { rows: 1.7 });
+  place('unit_iron_inquisitor', 2, 2, { rows: 1.9, hp: 0.8 });
+  place('unit_hollow_bellringer', 1, 4, { rows: 2.1 });
   place('enemy_ash_hound', 6, 0, { rows: 0.85, enemy: true });
   place('enemy_ash_hound', 8, 1, { rows: 0.85, enemy: true, hp: 0.9 });
   place('enemy_crypt_brute', 6, 3, { rows: 2.5, enemy: true, hp: 0.85 });
@@ -246,17 +249,17 @@ async function main() {
   </defs>
 
   ${scenery}
-  ${backParapet()}
+  ${painted ? '' : `${backParapet()}
   <rect x="0" y="${f1(b3[1] + 20)}" width="${DW}" height="${f1(DH - b3[1] - 20)}" fill="url(#sc-below)"/>
-  ${ruins()}
+  ${ruins()}`}
 
   <g clip-path="url(#sc-boardclip)">
     <image href="${uri(warped.png)}" x="${warped.x}" y="${warped.y}" width="${warped.w}" height="${warped.h}" mask="url(#sc-boardfade)"/>
   </g>
-  ${cliff(170)}
-  ${bell ? bells(bell.href) : bells(pngUri('bell_last_bell', 214))}
+  ${painted ? '' : cliff(170)}
+  ${bell ? bells(bell.href, { at: painted ? BELLS_PAINTED : undefined, w: painted ? 36 : 44, aspect: bell.aspect }) : bells(pngUri('bell_last_bell', 214), painted ? { at: BELLS_PAINTED, w: 34 } : {})}
   ${sprites.map((s) => s.shadow).join('')}
-  ${brazier(158, 322)}
+  ${painted ? '' : brazier(158, 322)}
   ${glow}
   ${sel}
   ${sprites.filter((s) => !s.enemy).map((s) => s.svg).join('\n')}
